@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Media Pembelajaran Interaktif PAI dan Budi Pekerti</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* =================================================================agang
+           CSS VARIABLES & DESIGN SYSTEM (NAVY THEME)
+           =================================================================== */
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e293b;
+            --accent: #f59e0b;
+            --accent-glow: rgba(245, 158, 11, 0.4);
+            --bg-main: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: rgba(226, 232, 240, 0.8);
+            --sidebar-bg: #ffffff;
+            --header-bg: rgba(255, 255, 255, 0.8);
+            --shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.08), 0 8px 10px -6px rgba(30, 58, 138, 0.08);
+            --glass-blur: blur(12px);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dark {
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --primary-dark: #0f172a;
+            --accent: #fbbf24;
+            --accent-glow: rgba(251, 191, 36, 0.3);
+            --bg-main: #090d16;
+            --bg-card: rgba(15, 23, 42, 0.75);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(51, 65, 85, 0.8);
+            --sidebar-bg: #0f172a;
+            --header-bg: rgba(15, 23, 42, 0.8);
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* =================================================================
+           GLOBAL RESET & BASE STYLES
+           =================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 10px;
+        }
+
+        /* =================================================================
+           LOGIN SCREEN STYLES
+           =================================================================== */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 40px 30px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            animation: fadeInScale 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .login-logo {
+            font-size: 3rem;
+            color: #60a5fa;
+            margin-bottom: 15px;
+        }
+
+        .login-card h2 {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .login-card p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.6);
+        }
+
+        /* =================================================================
+           MAIN APP LAYOUT
+           =================================================================== */
+        #app-container {
+            display: flex;
+            min-height: 100vh;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #app-container.visible {
+            opacity: 1;
+        }
+
+        /* Sidebar */
+        aside {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px var(--accent-glow);
+        }
+
+        .sidebar-title h1 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .sidebar-title span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .menu-section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin: 15px 10px 8px 10px;
+            font-weight: 700;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(59, 130, 246, 0.08);
+            color: var(--primary-light);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Area */
+        .main-wrapper {
+            flex: 1;
+            margin-left: 280px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            height: 70px;
+            background: var(--header-bg);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .breadcrumb span {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 6px 14px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-badge i {
+            color: var(--primary-light);
+        }
+
+        .user-info-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            background: var(--primary-light);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Content Container */
+        .content-container {
+            padding: 30px;
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Views Pages */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--sidebar-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* =================================================================
+           COMPONENTS & SPECIFIC VIEWS
+           =================================================================== */
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 24px;
+            padding: 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -15px rgba(30, 58, 138, 0.4);
+            margin-bottom: 30px;
+        }
+
+        .hero-banner h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero-banner p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* Progress Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .stat-info h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .stat-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Materi Tabs & Content */
+        .materi-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .materi-tab {
+            padding: 10px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .materi-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        .materi-content-box {
+            display: none;
+        }
+
+        .materi-content-box.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            text-align: right;
+            line-height: 2.2;
+            margin: 20px 0;
+            color: var(--primary-light);
+        }
+
+        /* Game Memory Card */
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: var(--bg-card);
+            padding: 15px 20px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: var(--primary);
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            position: relative;
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 2px solid var(--primary-light);
+        }
+
+        .memory-card .card-front, .memory-card .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .memory-card .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Quiz / Latihan & Evaluasi */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .option-item {
+            padding: 15px 20px;
+            background: rgba(59, 130, 246, 0.04);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary-light);
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .option-item.selected {
+            background: var(--primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        .option-item.correct {
+            background: #10b981 !important;
+            color: white !important;
+            border-color: transparent !important;
+        }
+
+        .option-item.incorrect {
+            background: #ef4444 !important;
+            color: white !important;
+            border-color: transparent !important;
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0f172a;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Scroll To Top Button */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 80;
+            border: none;
+        }
+
+        #scrollTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive Breakpoints */
+        @media(max-width: 992px) {
+            aside {
+                transform: translateX(-100%);
+            }
+            aside.mobile-open {
+                transform: translateX(0);
+            }
+            .main-wrapper {
+                margin-left: 0;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =================================================================
+       LOGIN SCREEN
+       =================================================================== -->
+    <div id="login-screen">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h2>PAI & Budi Pekerti</h2>
+            <p>Kelas XI • Semester Ganjil • SMAN 1 Paiton</p>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-user"></i> Nama Lengkap Siswa</label>
+                    <input type="text" id="inputNama" class="form-control" placeholder="Masukkan nama Anda..." required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-school"></i> Sekolah Asal</label>
+                    <input type="text" id="inputSekolah" class="form-control" value="SMA Negeri 1 Paiton" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-lock"></i> PIN Keamanan (Default: 123456)</label>
+                    <input type="password" id="inputPin" class="form-control" placeholder="Masukkan 6 digit PIN..." maxlength="6" required>
+                </div>
+                <button type="submit" class="btn-primary">Masuk Belajar <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================
+       MAIN APP CONTAINER
+       =================================================================== -->
+    <div id="app-container">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fa-solid fa-book-quran"></i>
+                </div>
+                <div class="sidebar-title">
+                    <h1>PAI Kelas XI</h1>
+                    <span>Zainullah, S.Pd.I.</span>
+                </div>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-section-title">Menu Utama</div>
+                <a class="nav-item active" onclick="switchView('beranda', this)">
+                    <i class="fa-solid fa-house"></i> Beranda
+                </a>
+                <a class="nav-item" onclick="switchView('petunjuk', this)">
+                    <i class="fa-solid fa-circle-info"></i> Petunjuk
+                </a>
+                <a class="nav-item" onclick="switchView('materi', this)">
+                    <i class="fa-solid fa-book-open"></i> Materi Interaktif
+                </a>
+                <a class="nav-item" onclick="switchView('game', this)">
+                    <i class="fa-solid fa-gamepad"></i> Game Edukasi
+                </a>
+                
+                <div class="menu-section-title">Uji Kompetensi</div>
+                <a class="nav-item" onclick="switchView('latihan', this)">
+                    <i class="fa-solid fa-pen-to-square"></i> Latihan Soal
+                </a>
+                <a class="nav-item" onclick="switchView('evaluasi', this)">
+                    <i class="fa-solid fa-clipboard-check"></i> Evaluasi Akhir
+                </a>
+                
+                <div class="menu-section-title">Lainnya</div>
+                <a class="nav-item" onclick="switchView('ringkasan', this)">
+                    <i class="fa-solid fa-file-lines"></i> Ringkasan
+                </a>
+                <a class="nav-item" onclick="switchView('referensi', this)">
+                    <i class="fa-solid fa-bookmark"></i> Referensi
+                </a>
+                <a class="nav-item" onclick="switchView('profil', this)">
+                    <i class="fa-solid fa-id-badge"></i> Profil Penyusun
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN WRAPPER -->
+        <div class="main-wrapper">
+            
+            <!-- HEADER -->
+            <header>
+                <div class="header-left">
+                    <button class="mobile-toggle" onclick="toggleSidebar()">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="breadcrumb">
+                        Menu <i class="fa-solid fa-chevron-right" style="font-size: 0.6rem;"></i> <span id="current-breadcrumb">Beranda</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="user-badge">
+                        <i class="fa-solid fa-user-circle"></i>
+                        <span class="user-info-text" id="displayUserName">Siswa</span>
+                    </div>
+                    <button class="icon-btn" onclick="toggleDarkMode()" title="Ubah Tema">
+                        <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    </button>
+                    <button class="icon-btn" onclick="handleLogout()" title="Keluar">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- CONTENT VIEWS -->
+            <div class="content-container">
+
+                <!-- 1. BERANDA VIEW -->
+                <section id="view-beranda" class="view-section active">
+                    <div class="hero-banner">
+                        <h1>Media Pembelajaran Interaktif PAI</h1>
+                        <p>Materi Kelas XI Semester Ganjil: Menepati Janji, Mensyukuri Nikmat, Memelihara Lisan, dan Menutup Aib Orang Lain.</p>
+                        <button class="btn-primary" style="width: auto; padding: 12px 25px;" onclick="switchView('materi', document.querySelector('[onclick*=\'materi\']'))">
+                            Mulai Belajar Sekarang <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
+                            <div class="stat-info">
+                                <h3 id="statProgress">0%</h3>
+                                <p>Progress Belajar</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-gamepad"></i></div>
+                            <div class="stat-info">
+                                <h3 id="statGameScore">0</h3>
+                                <p>Skor Game Memory</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                            <div class="stat-info">
+                                <h3 id="statEvalScore">Belum</h3>
+                                <p>Nilai Evaluasi</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. PETUNJUK VIEW -->
+                <section id="view-petunjuk" class="view-section">
+                    <div class="glass-card">
+                        <h2><i class="fa-solid fa-circle-info" style="color:var(--primary-light)"></i> Petunjuk Penggunaan</h2>
+                        <p style="margin-top: 10px; color: var(--text-muted);">Ikuti langkah-langkah berikut untuk mengoptimalkan penggunaan media pembelajaran:</p>
+                        <ul style="margin: 20px 0 0 20px; line-height: 1.8; color: var(--text-main);">
+                            <li>Gunakan menu navigasi di sebelah kiri (atau tombol hamburger di HP) untuk berpindah halaman.</li>
+                            <li>Pelajari materi secara berurutan mulai dari Bagian 1 hingga Bagian 4 pada menu <b>Materi Interaktif</b>.</li>
+                            <li>Mainkan <b>Game Edukasi</b> untuk mengasah daya ingat dan pemahaman konsep secara menyenangkan.</li>
+                            <li>Kerjakan <b>Latihan Soal</b> untuk latihan mandiri dan <b>Evaluasi Akhir</b> untuk pengambilan nilai.</li>
+                            <li>Pastikan koneksi aman karena data nilai tersimpan secara lokal pada browser Anda.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 3. MATERI INTERAKTIF VIEW -->
+                <section id="view-materi" class="view-section">
+                    <div class="glass-card">
+                        <h2><i class="fa-solid fa-book-open" style="color:var(--primary-light)"></i> Materi Pembelajaran PAI Kelas XI</h2>
+                        <div class="materi-nav" style="margin-top: 20px;">
+                            <div class="materi-tab active" onclick="switchMateri(0, this)">1. Menepati Janji</div>
+                            <div class="materi-tab" onclick="switchMateri(1, this)">2. Mensyukuri Nikmat</div>
+                            <div class="materi-tab" onclick="switchMateri(2, this)">3. Memelihara Lisan</div>
+                            <div class="materi-tab" onclick="switchMateri(3, this)">4. Menutup Aib Orang Lain</div>
+                        </div>
+
+                        <!-- Konten 1 -->
+                        <div class="materi-content-box active" id="materi-0">
+                            <h3 style="margin-bottom: 10px; color: var(--primary-light);">Pentingnya Menepati Janji</h3>
+                            <p style="line-height: 1.7; color: var(--text-muted);">Janji adalah hutang yang harus ditunaikan. Dalam Islam, menepati janji adalah salah satu ciri orang yang beriman dan bertakwa. Orang yang suka mengingkari janji dikategorikan sebagai orang munafik.</p>
+                            <div class="arabic-text">وَأَوْفُوا بِالْعَهْدِ ۖ إِنَّ الْعَهْدَ كَانَ مَسْؤُولًا</div>
+                            <p style="font-style: italic; text-align: right; font-size: 0.9rem; color: var(--text-muted);">"Dan penuhilah janji; sesungguhnya janji itu pasti diminta pertanggungjawabannya." (QS. Al-Isra': 34)</p>
+                        </div>
+                        <!-- Konten 2 -->
+                        <div class="materi-content-box" id="materi-1">
+                            <h3 style="margin-bottom: 10px; color: var(--primary-light);">Mensyukuri Nikmat Allah SWT</h3>
+                            <p style="line-height: 1.7; color: var(--text-muted);">Syukur dilakukan dengan hati (menyadari bahwa semua nikmat berasal dari Allah), dengan lisan (mengucapkan Alhamdulillah), dan dengan perbuatan (menggunakan nikmat sesuai ketaatan kepada-Nya).</p>
+                            <div class="arabic-text">لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِنْ كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ</div>
+                            <p style="font-style: italic; text-align: right; font-size: 0.9rem; color: var(--text-muted);">"Sesungguhnya jika kamu bersyukur, pasti Kami akan menambah (nikmat) kepadamu, dan jika kamu mengingkari (nikmat-Ku), maka sesungguhnya azab-Ku sangat pedih." (QS. Ibrahim: 7)</p>
+                        </div>
+                        <!-- Konten 3 -->
+                        <div class="materi-content-box" id="materi-2">
+                            <h3 style="margin-bottom: 10px; color: var(--primary-light);">Memelihara Lisan</h3>
+                            <p style="line-height: 1.7; color: var(--text-muted);">Lisan adalah nikmat besar yang jika tidak dijaga akan mendatangkan malapetaka berupa ghibah, fitnah, perkataan kotor, dan dusta. Rasulullah SAW bersabda bahwa keselamatan manusia bergantung pada kemampuan menjaga lisannya.</p>
+                        </div>
+                        <!-- Konten 4 -->
+                        <div class="materi-content-box" id="materi-3">
+                            <h3 style="margin-bottom: 10px; color: var(--primary-light);">Menutup Aib Orang Lain</h3>
+                            <p style="line-height: 1.7; color: var(--text-muted);">Allah SWT sangat mencintai hamba-Nya yang menutupi kekurangan saudaranya sesama Muslim. Barangsiapa menutupi aib seorang Muslim di dunia, maka Allah akan menutupi aibnya di akhirat.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. GAME VIEW -->
+                <section id="view-game" class="view-section">
+                    <div class="glass-card">
+                        <div class="game-header">
+                            <div>
+                                <h3><i class="fa-solid fa-gamepad" style="color:var(--primary-light)"></i> Game: Memory Card</h3>
+                                <p style="font-size:0.85rem; color:var(--text-muted)">Pasangkan kartu konsep PAI dengan benar! Level 5 (Kompleks)</p>
+                            </div>
+                            <div>
+                                <button class="btn-primary" style="padding: 8px 16px; font-size:0.85rem;" onclick="initMemoryGame()">Mulai Game</button>
+                            </div>
+                        </div>
+                        <div class="memory-grid" id="memoryGrid">
+                            <!-- Diisi via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. LATIHAN VIEW -->
+                <section id="view-latihan" class="view-section">
+                    <div class="glass-card quiz-container">
+                        <h2><i class="fa-solid fa-pen-to-square" style="color:var(--primary-light)"></i> Latihan Soal Mandiri</h2>
+                        <div id="latihanContainer" style="margin-top: 20px;">
+                            <!-- Diisi via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. EVALUASI VIEW -->
+                <section id="view-evaluasi" class="view-section">
+                    <div class="glass-card quiz-container">
+                        <h2><i class="fa-solid fa-clipboard-check" style="color:var(--primary-light)"></i> Evaluasi Akhir Semester Ganjil</h2>
+                        <div id="evaluasiContainer" style="margin-top: 20px;">
+                            <!-- Diisi via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. RINGKASAN VIEW -->
+                <section id="view-ringkasan" class="view-section">
+                    <div class="glass-card">
+                        <h2><i class="fa-solid fa-file-lines" style="color:var(--primary-light)"></i> Ringkasan Materi</h2>
+                        <ul style="margin: 20px 0 0 20px; line-height: 1.8;">
+                            <li>Menepati janji adalah cerminan keimanan yang membawa kedamaian sosial.</li>
+                            <li>Mensyukuri nikmat dilakukan dengan hati, lisan, dan amal perbuatan nyata.</li>
+                            <li>Memelihara lisan menghindarkan diri dari dosa besar seperti ghibah dan dusta.</li>
+                            <li>Menutupi aib sesama mukmin mendatangkan perlindungan dari Allah SWT di hari kiamat.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 8. REFERENSI VIEW -->
+                <section id="view-referensi" class="view-section">
+                    <div class="glass-card">
+                        <h2><i class="fa-solid fa-bookmark" style="color:var(--primary-light)"></i> Daftar Referensi Valid</h2>
+                        <ul style="margin: 20px 0 0 20px; line-height: 1.8; color: var(--text-muted);">
+                            <li>Kementerian Agama RI. (2021). <i>Buku Siswa PAI dan Budi Pekerti Kelas XI SMA/SMK</i>. Jakarta: Kemenag RI.</li>
+                            <li>Al-Qur'an dan Terjemahannya. Mushaf standar Indonesia.</li>
+                            <li>Imam An-Nawawi. <i>Riyadhus Shalihin</i>. Beirut: Dar Ibn Kathir.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 9. PROFIL PENYUSUN VIEW -->
+                <section id="view-profil" class="view-section">
+                    <div class="glass-card" style="text-align: center; padding: 40px;">
+                        <div style="width: 100px; height: 100px; background: var(--primary); border-radius: 50%; margin: 0 auto 20px auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem;">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 5px;">ZAINULLAH, S.Pd.I.</h3>
+                        <p style="color: var(--primary-light); font-weight: 600; margin-bottom: 15px;">Guru PAI dan Budi Pekerti</p>
+                        <p style="color: var(--text-muted); max-width: 400px; margin: 0 auto; font-size: 0.95rem;">SMA Negeri 1 Paiton. Berdedikasi dalam pengembangan media pembelajaran berbasis teknologi digital interaktif untuk kemajuan pendidikan Islam.</p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer>
+                <p>&copy; 2026 Media Pembelajaran Interaktif PAI • SMA Negeri 1 Paiton. All Rights Reserved.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- UTILITY ELEMENTS -->
+    <div id="toast"><i class="fa-solid fa-circle-check" style="color: #10b981;"></i> <span id="toastMsg">Berhasil!</span></div>
+    <button id="scrollTopBtn" onclick="scrollToTop()"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- =================================================================
+       JAVASCRIPT LOGIC & CONTROLLER
+       =================================================================== -->
+    <script>
+        /* Konfigurasi PIN standar */
+        const SECRET_PIN = "123456";
+
+        /* State Aplikasi */
+        let appState = {
+            isLoggedIn: false,
+            userName: "",
+            userSchool: "",
+            darkMode: false,
+            gameScore: 0,
+            evalScore: null,
+            progress: 0
+        };
+
+        /* Sound Effects menggunakan Web Audio API (Tanpa file eksternal) */
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type, duration) {
+            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+        const playClickSound = () => playTone(600, 'sine', 0.1);
+        const playCorrectSound = () => { playTone(523.25, 'triangle', 0.15); setTimeout(() => playTone(659.25, 'triangle', 0.2), 150); };
+        const playWrongSound = () => playTone(180, 'sawtooth', 0.3);
+
+        /* Inisialisasi LocalStorage */
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedData = localStorage.getItem('pai_app_state');
+            if (savedData) {
+                appState = JSON.parse(savedData);
+                if (appState.isLoggedIn) {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('app-container').classList.add('visible');
+                    document.getElementById('displayUserName').innerText = appState.userName;
+                    updateDashboardStats();
+                }
+            }
+            if (appState.darkMode) {
+                document.documentElement.classList.replace('light', 'dark');
+                document.getElementById('themeIcon').className = 'fa-solid fa-sun';
+            }
+            initLatihan();
+            initEvaluasi();
+            initMemoryGame();
+        });
+
+        function saveState() {
+            localStorage.setItem('pai_app_state', JSON.stringify(appState));
+        }
+
+        /* Login Handler */
+        function handleLogin(e) {
+            e.preventDefault();
+            const nama = document.getElementById('inputNama').value;
+            const sekolah = document.getElementById('inputSekolah').value;
+            const pin = document.getElementById('inputPin').value;
+
+            if (pin !== SECRET_PIN) {
+                playWrongSound();
+                showToast("PIN Keamanan Salah! Gunakan 123456", "error");
+                return;
+            }
+
+            playCorrectSound();
+            appState.isLoggedIn = true;
+            appState.userName = nama;
+            appState.userSchool = sekolah;
+            saveState();
+
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('app-container').classList.add('visible');
+            document.getElementById('displayUserName').innerText = nama;
+            showToast("Selamat datang, " + nama + "!");
+            updateDashboardStats();
+        }
+
+        function handleLogout() {
+            playClickSound();
+            appState.isLoggedIn = false;
+            saveState();
+            location.reload();
+        }
+
+        /* Navigasi View */
+        function switchView(viewId, element) {
+            playClickSound();
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('view-' + viewId).classList.add('active');
+
+            if (element) {
+                document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+                element.classList.add('active');
+            }
+
+            const titleMap = {
+                'beranda': 'Beranda',
+                'petunjuk': 'Petunjuk Penggunaan',
+                'materi': 'Materi Interaktif',
+                'game': 'Game Edukasi',
+                'latihan': 'Latihan Soal',
+                'evaluasi': 'Evaluasi Akhir',
+                'ringkasan': 'Ringkasan',
+                'referensi': 'Referensi',
+                'profil': 'Profil Penyusun'
+            };
+            document.getElementById('current-breadcrumb').innerText = titleMap[viewId] || 'Beranda';
+            
+            // Close mobile sidebar if open
+            document.getElementById('sidebar').classList.remove('mobile-open');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleSidebar() {
+            playClickSound();
+            document.getElementById('sidebar').classList.toggle('mobile-open');
+        }
+
+        /* Dark / Light Mode */
+        function toggleDarkMode() {
+            playClickSound();
+            appState.darkMode = !appState.darkMode;
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (appState.darkMode) {
+                html.classList.replace('light', 'dark');
+                icon.className = 'fa-solid fa-sun';
+            } else {
+                html.classList.replace('dark', 'light');
+                icon.className = 'fa-solid fa-moon';
+            }
+            saveState();
+        }
+
+        /* Toast Notif */
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        /* Switch Materi Tabs */
+        function switchMateri(index, el) {
+            playClickSound();
+            document.querySelectorAll('.materi-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.materi-content-box').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('materi-' + index).classList.add('active');
+            
+            appState.progress = Math.min(100, appState.progress + 25);
+            saveState();
+            updateDashboardStats();
+        }
+
+        /* Game Memory Card Level 5 (8 pasang kartu) */
+        const memoryData = [
+            { id: 1, text: "Janji" }, { id: 1, text: "Hutang yang wajib ditunaikan" },
+            { id: 2, text: "Syukur" }, { id: 2, text: "Hati, lisan, & perbuatan" },
+            { id: 3, text: "Ghibah" }, { id: 3, text: "Membicarakan aib saudara" },
+            { id: 4, text: "Aurat/Aib" }, { id: 4, text: "Wajib ditutupi sesama Muslim" }
+        ];
+
+        let flippedCards = [];
+        let matchedPairs = 0;
+
+        function initMemoryGame() {
+            playClickSound();
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            matchedPairs = 0;
+            flippedCards = [];
+
+            // Shuffle
+            const shuffled = [...memoryData].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.id = item.id;
+                card.innerHTML = `
+                    <div class="card-front"><i class="fa-solid fa-question"></i></div>
+                    <div class="card-back">${item.text}</div>
+                `;
+                card.addEventListener('click', () => flipCard(card));
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (flippedCards.length < 2 && !card.classList.contains('flipped') && !card.classList.contains('matched')) {
+                playClickSound();
+                card.classList.add('flipped');
+                flippedCards.push(card);
+
+                if (flippedCards.length === 2) {
+                    const [card1, card2] = flippedCards;
+                    if (card1.dataset.id === card2.dataset.id) {
+                        playCorrectSound();
+                        card1.classList.add('matched');
+                        card2.classList.add('matched');
+                        flippedCards = [];
+                        matchedPairs++;
+                        if (matchedPairs === 4) {
+                            appState.gameScore = 100;
+                            saveState();
+                            updateDashboardStats();
+                            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+                            showToast("Hebat! Anda menyelesaikan Game Memory!");
+                        }
+                    } else {
+                        playWrongSound();
+                        setTimeout(() => {
+                            card1.classList.remove('flipped');
+                            card2.classList.remove('flipped');
+                            flippedCards = [];
+                        }, 1000);
+                    }
+                }
+            }
+        }
+
+        /* Latihan Soal & Evaluasi Data (10 Soal Masing-masing) */
+        const soalData = [
+            { q: "Pernyataan yang paling tepat mengenai arti janji dalam Islam adalah...", opts: ["Perjanjian dagang", "Hutang yang wajib ditunaikan", "Sunnah muakkadah", "Ucapan biasa tanpa makna"], ans: 1 },
+            { q: "Sifat orang yang mengingkari janji termasuk dalam tanda-tanda orang...", opts: ["Sabar", "Munafik", "Dermawan", "Wara'"], ans: 1 },
+            { q: "Wujud syukur nikmat dengan hati adalah...", opts: ["Mengucapkan Alhamdulillah", "Menyimpan harta", "Menyadari bahwa nikmat dari Allah", "Beramal secara riya'"], ans: 2 },
+            { q: "Akibat buruk dari tidak memelihara lisan adalah...", opts: ["Mendapat pahala", "Dicintai sesama", "Timbul permusuhan dan fitnah", "Menambah rezeki"], ans: 2 },
+            { q: "Hukum menutupi aib seorang saudara sesama Muslim adalah...", opts: ["Haram", "Makruh", "Sunnah/Dianjurkan", "Mubah"], ans: 2 },
+            { q: "Surah Al-Isra' ayat 34 berisi perintah tentang...", opts: ["Menepati janji", "Mensyukuri nikmat", "Menjaga lisan", "Berbakti pada orang tua"], ans: 0 },
+            { q: "Ayat Al-Qur'an tentang tambahan nikmat bagi yang bersyukur terdapat dalam Surah...", opts: ["QS. Ibrahim: 7", "QS. Al-Baqarah: 45", "QS. An-Nisa: 1", "QS. Ali Imran: 103"], ans: 0 },
+            { q: "Menceritakan kejelekan orang lain meskipun itu benar disebut...", opts: ["Fitnah", "Ghibah", "Namimah", "Buhtan"], ans: 1 },
+            { q: "Keuntungan utama orang yang menepati janji dalam kehidupan sosial adalah...", opts: ["Mendapat kepercayaan", "Dibenci teman", "Dijauhi masyarakat", "Mendapat sanksi"], ans: 0 },
+            { q: "Bagian tubuh yang paling banyak menyeret manusia ke neraka jika tidak dijaga adalah...", opts: ["Tangan", "Mata", "Lisan", "Kaki"], ans: 2 }
+        ];
+
+        function initLatihan() {
+            const container = document.getElementById('latihanContainer');
+            container.innerHTML = soalData.map((item, index) => `
+                <div class="question-card" id="lat-${index}">
+                    <h4><b>${index + 1}.</b> ${item.q}</h4>
+                    <div class="options-list">
+                        ${item.opts.map((opt, oIdx) => `
+                            <div class="option-item" onclick="answerLatihan(${index}, ${oIdx}, this)">
+                                <i class="fa-regular fa-circle"></i> ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function answerLatihan(qIdx, oIdx, el) {
+            playClickSound();
+            const parent = el.parentElement;
+            parent.querySelectorAll('.option-item').forEach(i => {
+                i.classList.remove('selected', 'correct', 'incorrect');
+                i.querySelector('i').className = 'fa-regular fa-circle';
+            });
+            el.classList.add('selected');
+            el.querySelector('i').className = 'fa-solid fa-circle-check';
+
+            if (oIdx === soalData[qIdx].ans) {
+                playCorrectSound();
+                showToast("Jawaban Benar!");
+            } else {
+                playWrongSound();
+                showToast("Jawaban Kurang Tepat.", "error");
+            }
+        }
+
+        function initEvaluasi() {
+            const container = document.getElementById('evaluasiContainer');
+            container.innerHTML = soalData.map((item, index) => `
+                <div class="question-card" id="eval-${index}">
+                    <h4><b>${index + 1}.</b> ${item.q}</h4>
+                    <div class="options-list">
+                        ${item.opts.map((opt, oIdx) => `
+                            <div class="option-item eval-opt-${index}" data-q="${index}" data-opt="${oIdx}" onclick="selectEval(${index}, ${oIdx}, this)">
+                                <i class="fa-regular fa-circle"></i> ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('') + `<button class="btn-primary" onclick="submitEvaluasi()">Selesai & Nilai Evaluasi</button>`;
+        }
+
+        let userEvalAnswers = {};
+        function selectEval(qIdx, oIdx, el) {
+            playClickSound();
+            const parent = el.parentElement;
+            parent.querySelectorAll('.option-item').forEach(i => {
+                i.classList.remove('selected');
+                i.querySelector('i').className = 'fa-regular fa-circle';
+            });
+            el.classList.add('selected');
+            el.querySelector('i').className = 'fa-solid fa-circle-check';
+            userEvalAnswers[qIdx] = oIdx;
+        }
+
+        function submitEvaluasi() {
+            playClickSound();
+            let score = 0;
+            soalData.forEach((item, index) => {
+                if (userEvalAnswers[index] === item.ans) {
+                    score += 10;
+                }
+            });
+            appState.evalScore = score;
+            saveState();
+            updateDashboardStats();
+            confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+            showToast("Evaluasi selesai! Nilai Anda: " + score);
+            alert("Hasil Evaluasi Anda\nNilai Akhir: " + score + " / 100");
+        }
+
+        /* Update Dashboard Stats */
+        function updateDashboardStats() {
+            document.getElementById('statProgress').innerText = appState.progress + '%';
+            document.getElementById('statGameScore').innerText = appState.gameScore;
+            document.getElementById('statEvalScore').innerText = appState.evalScore !== null ? appState.evalScore : 'Belum';
+        }
+
+        /* Scroll To Top */
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scrollTopBtn');
+            if (window.scrollY > 300) {
+                btn.classList.add('show');
+            } else {
+                btn.classList.remove('show');
+            }
+        });
+        function scrollToTop() {
+            playClickSound();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
